@@ -3,7 +3,7 @@
 'use client';
 
 import { checkUser } from '@/utils/auth';
-import { firebase } from '@/utils/client';
+import { getAuth, onAuthStateChanged } from 'firebase/auth'; // Added
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 const AuthContext = createContext();
@@ -12,7 +12,7 @@ AuthContext.displayName = 'AuthContext'; // Context object accepts a displayName
 // React DevTools uses this string to determine what to display for the context. https://reactjs.org/docs/context.html#contextdisplayname
 
 function AuthProvider(props) {
-  const [user, setUser] = useState(null); // Added this line, assuming 'user' state was missing
+  const [user, setUser] = useState(null);
   const [oAuthUser, setOAuthUser] = useState(null);
 
   // there are 3 states for the user:
@@ -29,7 +29,8 @@ function AuthProvider(props) {
   );
 
   useEffect(() => {
-    firebase.auth().onAuthStateChanged((fbUser) => {
+    const auth = getAuth(); // Get auth instance
+    const unsubscribe = onAuthStateChanged(auth, (fbUser) => {
       if (fbUser) {
         setOAuthUser(fbUser);
         checkUser(fbUser.uid).then((gamerInfo) => {
@@ -40,6 +41,8 @@ function AuthProvider(props) {
         setUser(false);
       }
     }); // creates a single global listener for auth state changed
+
+    return () => unsubscribe(); // Cleanup subscription on unmount
   }, []);
 
   const value = useMemo(
@@ -68,4 +71,3 @@ const useAuth = () => {
 };
 
 export { AuthConsumer, AuthProvider, useAuth };
-

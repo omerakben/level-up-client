@@ -1,6 +1,4 @@
-import firebase from 'firebase/app';
-import 'firebase/auth';
-import 'firebase/database';
+import { getApps, initializeApp } from 'firebase/app';
 
 const firebaseCredentials = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -14,9 +12,8 @@ const clientCredentials = {
   databaseURL: process.env.NEXT_PUBLIC_DATABASE_URL,
 };
 
-if (!firebase.apps.length) {
-  firebase?.initializeApp(firebaseCredentials);
+if (!getApps().length) {
+  initializeApp(firebaseCredentials);
 }
 
-export { clientCredentials, firebase };
-
+export default clientCredentials;
