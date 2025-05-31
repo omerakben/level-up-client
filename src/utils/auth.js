@@ -1,5 +1,5 @@
 import { signOut as firebaseSignOut, getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
-import clientCredentials from './client'; // Changed to default import
+import clientCredentials from './client';
 
 const checkUser = (uid) =>
   new Promise((resolve, reject) => {
@@ -29,15 +29,15 @@ const registerUser = (userInfo) =>
       .catch(reject);
   });
 
-const auth = getAuth(); // Get the auth instance
+const auth = getAuth();
 
 const signIn = () => {
   const provider = new GoogleAuthProvider();
-  signInWithPopup(auth, provider); // Use the new signInWithPopup
+  signInWithPopup(auth, provider);
 };
 
 const signOut = () => {
-  firebaseSignOut(auth); // Use the new signOut
+  firebaseSignOut(auth);
 };
 
 export { checkUser, registerUser, signIn, signOut };

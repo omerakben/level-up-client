@@ -14,6 +14,6 @@ function AppContext({ Component, pageProps }) {
 export default AppContext;
 
 AppContext.propTypes = {
-  Component: PropTypes.elementType.isRequired, // Changed from PropTypes.shape()
-  pageProps: PropTypes.oneOfType([PropTypes.object, PropTypes.array]).isRequired, // Changed from PropTypes.arrayOf() to allow object or array
+  Component: PropTypes.elementType.isRequired,
+  pageProps: PropTypes.oneOfType([PropTypes.object, PropTypes.array]).isRequired,
 };

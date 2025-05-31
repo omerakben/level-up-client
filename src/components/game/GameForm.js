@@ -31,8 +31,7 @@ function GameForm({ user }) {
   };
 
   const handleSubmit = (e) => {
-    console.warn(gameTypes); // satisfies linter requirement
-    // Prevent form from being submitted
+    console.warn(gameTypes);
     e.preventDefault();
 
     const game = {
@@ -44,7 +43,7 @@ function GameForm({ user }) {
       userId: user.uid,
     };
 
-    // Send POST request to your API
+    // Send POST request to API
     createGame(game).then(() => router.push('/games'));
   };
 

@@ -7,8 +7,8 @@ import Loading from '../../components/Loading';
 
 function Home() {
   const [events, setEvents] = useState([]);
-  const [isLoading, setIsLoading] = useState(true); // Added for loading state
-  const [error, setError] = useState(null); // Added for error handling
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const router = useRouter();
 
   const fetchEvents = () => {
@@ -31,7 +31,7 @@ function Home() {
   }, []);
 
   if (isLoading) {
-    return <Loading />; // Or a spinner component
+    return <Loading />;
   }
 
   if (error) {

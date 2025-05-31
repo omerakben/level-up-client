@@ -13,8 +13,6 @@ function Home() {
 
   // Display a loading message or a redirect if the user is not yet available
   if (!user || !user.fbUser) {
-    // This page should ideally be protected by ViewDirector or similar
-    // For now, let's show a simple loading or a prompt to sign in if not redirected
     return (
       <div className="text-center" style={{ marginTop: '50px' }}>
         <p>Loading user information... If you are not redirected, please sign in.</p>

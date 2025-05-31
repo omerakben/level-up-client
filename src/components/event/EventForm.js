@@ -2,7 +2,7 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 import { Button, Form } from 'react-bootstrap';
-import { createEvent, updateEvent } from '../../api/eventData'; // Added updateEvent
+import { createEvent, updateEvent } from '../../api/eventData';
 import { getGames } from '../../api/gameData';
 
 const initialState = {
@@ -26,10 +26,10 @@ function EventForm({ user, eventObj }) {
         description: eventObj.description || '',
         date: eventObj.date || '',
         time: eventObj.time || '',
-        game: eventObj.game?.id || '', // Ensure game ID is correctly accessed
+        game: eventObj.game?.id || '',
       });
     }
-  }, [eventObj]); // Depend on eventObj
+  }, [eventObj]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -103,7 +103,6 @@ EventForm.propTypes = {
     id: PropTypes.number.isRequired,
   }).isRequired,
   eventObj: PropTypes.shape({
-    // Added propType for eventObj
     id: PropTypes.number,
     description: PropTypes.string,
     date: PropTypes.string,
@@ -120,7 +119,6 @@ EventForm.propTypes = {
 };
 
 EventForm.defaultProps = {
-  // Added defaultProps for eventObj
   eventObj: null,
 };
 

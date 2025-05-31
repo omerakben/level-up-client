@@ -3,13 +3,10 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { Button, Card } from 'react-bootstrap';
 
-const GameCard = ({
-  game, // Changed to accept a full game object
-}) => {
+const GameCard = ({ game }) => {
   const router = useRouter();
   // const { user } = useAuth(); // Will be needed for conditional rendering of Edit/Delete
 
-  // Placeholder for delete handler
   const handleDelete = () => {
     // if (window.confirm(`Delete ${game.title}?`)) {
     //   deleteGame(game.id).then(() => onUpdate());
@@ -23,7 +20,7 @@ const GameCard = ({
       <Card.Body>
         <Card.Title>By: {game.maker}</Card.Title>
         <Card.Text>{game.number_of_players} players needed</Card.Text>
-        <Card.Text>Game Type: {game.game_type?.label}</Card.Text> {/* Assuming game_type has a label */}
+        <Card.Text>Game Type: {game.game_type?.label}</Card.Text>
       </Card.Body>
       <Card.Footer className="text-muted">
         Skill Level: {game.skill_level}

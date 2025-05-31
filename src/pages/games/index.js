@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react';
 import { Button } from 'react-bootstrap';
 import { getGames } from '../../api/gameData';
 import GameCard from '../../components/game/GameCard';
-import Loading from '../../components/Loading'; // Import Loading component
+import Loading from '../../components/Loading';
 
 function GamesPage() {
   // Renamed component to GamesPage for clarity
   const [games, setGames] = useState([]);
-  const [loading, setLoading] = useState(true); // Added loading state
-  const [error, setError] = useState(null); // Added error state
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const router = useRouter();
 
   const fetchGames = () => {
@@ -41,7 +41,7 @@ function GamesPage() {
         onClick={() => {
           router.push('/games/new');
         }}
-        className="mb-3" // Added margin bottom for spacing
+        className="mb-3"
       >
         Register New Game
       </Button>
@@ -56,4 +56,4 @@ function GamesPage() {
   );
 }
 
-export default GamesPage; // Renamed export
+export default GamesPage;

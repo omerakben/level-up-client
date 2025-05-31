@@ -1,20 +1,20 @@
 /* eslint-disable react/function-component-definition */
-import { useRouter } from 'next/router'; // Added for navigation
+import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { Button, Card } from 'react-bootstrap';
-import { deleteEvent } from '../../api/eventData'; // Import deleteEvent
-import { useAuth } from '../../utils/context/authContext'; // Import useAuth
+import { deleteEvent } from '../../api/eventData';
+import { useAuth } from '../../utils/context/authContext';
 
 const EventCard = ({ event, onUpdate }) => {
   const router = useRouter();
-  const { user } = useAuth(); // Get the current user
+  const { user } = useAuth();
 
   const handleDelete = () => {
     if (window.confirm(`Are you sure you want to delete the event "${event.description}"?`)) {
       deleteEvent(event.id)
         .then(() => {
           if (onUpdate) {
-            onUpdate(); // Call onUpdate to refresh the list
+            onUpdate();
           }
         })
         .catch(console.error);
@@ -60,11 +60,11 @@ EventCard.propTypes = {
       bio: PropTypes.string,
     }).isRequired,
   }).isRequired,
-  onUpdate: PropTypes.func, // Added propType for onUpdate
+  onUpdate: PropTypes.func,
 };
 
 EventCard.defaultProps = {
-  onUpdate: () => {}, // Default empty function for onUpdate
+  onUpdate: () => {},
 };
 
 export default EventCard;
